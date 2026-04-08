@@ -1,0 +1,71 @@
+{
+  "id": "compact-notify",
+  "name": "Compact Notify",
+  "version": "0.1.0",
+  "description": "Sends user-visible notifications before and after session compaction.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable compaction notifications."
+      },
+      "onlySlack": {
+        "type": "boolean",
+        "default": false,
+        "description": "Only notify for Slack-backed sessions."
+      },
+      "minTokenCount": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "Minimum token count required before sending notifications."
+      },
+      "minMessageCount": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "Minimum message count required before sending notifications."
+      },
+      "suppressAfterIfBeforeNotSent": {
+        "type": "boolean",
+        "default": true,
+        "description": "Suppress the after-notification if the before-notification was skipped."
+      },
+      "beforeMessage": {
+        "type": "string",
+        "default": "Compacting recent context so I can keep going cleanly…",
+        "description": "Template for the pre-compaction notification. Set to an empty string to disable."
+      },
+      "afterMessage": {
+        "type": "string",
+        "default": "Compaction finished — continuing now.",
+        "description": "Template for the post-compaction notification. Set to an empty string to disable."
+      }
+    }
+  },
+  "uiHints": {
+    "beforeMessage": {
+      "label": "Before Message",
+      "help": "Template sent when compaction starts. Supports placeholders like {{messageCount}} and {{tokenCount}}. Leave blank to disable."
+    },
+    "afterMessage": {
+      "label": "After Message",
+      "help": "Template sent when compaction finishes. Supports placeholders like {{compactedCount}} and {{tokensSaved}}. Leave blank to disable."
+    },
+    "onlySlack": {
+      "label": "Only Slack",
+      "help": "Only send notifications for Slack-backed sessions."
+    },
+    "minTokenCount": {
+      "label": "Min Token Count",
+      "help": "Only notify when the compaction event token count meets or exceeds this value."
+    },
+    "minMessageCount": {
+      "label": "Min Message Count",
+      "help": "Only notify when the compaction event message count meets or exceeds this value."
+    }
+  }
+}
